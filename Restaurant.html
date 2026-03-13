@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ember & Oak — Fine Dining</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --ember: #c0392b;
+      --oak: #5c3d2e;
+      --cream: #faf6f0;
+      --gold: #c9a84c;
+      --charcoal: #1a1a1a;
+      --smoke: #6b6258;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--charcoal); }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* NAVBAR */
+    .navbar { background: var(--charcoal) !important; padding: 1.1rem 0; border-bottom: 2px solid var(--gold); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold) !important; letter-spacing: 1px; }
+    .navbar-brand span { color: var(--ember); font-style: italic; }
+    .nav-link { color: #ccc !important; letter-spacing: 1.5px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; padding: 0.4rem 1rem !important; transition: color 0.2s; }
+    .nav-link:hover { color: var(--gold) !important; }
+    .navbar-toggler { border-color: var(--gold); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* HERO */
+    .hero { position: relative; min-height: 92vh; background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(26,26,26,0.78) 0%, rgba(92,61,46,0.62) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; padding: 2rem; }
+    .hero-eyebrow { color: var(--gold); letter-spacing: 4px; font-size: 0.78rem; text-transform: uppercase; font-weight: 500; margin-bottom: 1.2rem; }
+    .hero h1 { color: #fff; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.1; margin-bottom: 1.4rem; }
+    .hero h1 em { color: var(--gold); }
+    .hero p { color: rgba(255,255,255,0.82); font-size: 1.05rem; font-weight: 300; margin-bottom: 2.2rem; line-height: 1.7; }
+    .btn-ember { background: var(--ember); color: #fff; border: none; padding: 0.85rem 2.4rem; letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase; font-weight: 500; transition: background 0.25s, transform 0.2s; border-radius: 0; }
+    .btn-ember:hover { background: #a93226; color: #fff; transform: translateY(-2px); }
+    .btn-outline-gold { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); padding: 0.85rem 2.4rem; letter-spacing: 2px; font-size: 0.8rem; text-transform: uppercase; font-weight: 500; transition: all 0.25s; border-radius: 0; margin-left: 1rem; }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--charcoal); }
+
+    /* SECTION HEADERS */
+    .section-label { color: var(--gold); letter-spacing: 4px; font-size: 0.72rem; text-transform: uppercase; font-weight: 500; display: block; margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(1.9rem, 4vw, 2.9rem); color: var(--charcoal); line-height: 1.15; }
+    .divider-gold { width: 50px; height: 2px; background: var(--gold); margin: 1.2rem auto 2.5rem; }
+
+    /* MENU */
+    .menu-section { background: var(--cream); padding: 5rem 0; }
+    .menu-card { border: none; border-radius: 0; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); transition: transform 0.3s, box-shadow 0.3s; background: #fff; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .menu-card img { height: 230px; object-fit: cover; width: 100%; }
+    .menu-card .card-body { padding: 1.6rem; }
+    .menu-tag { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ember); font-weight: 500; margin-bottom: 0.4rem; }
+    .menu-card h5 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .menu-card p { color: var(--smoke); font-size: 0.9rem; line-height: 1.6; }
+    .menu-price { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--gold); margin-top: 1rem; }
+
+    /* ABOUT */
+    .about-section { background: var(--oak); padding: 5rem 0; }
+    .about-img-wrap { position: relative; padding-bottom: 20px; padding-right: 20px; }
+    .about-img-wrap img { width: 100%; height: 460px; object-fit: cover; display: block; position: relative; z-index: 1; }
+    .about-img-wrap::after { content: ''; position: absolute; top: 20px; left: 20px; right: 0; bottom: 0; border: 2px solid var(--gold); z-index: 0; pointer-events: none; }
+    .about-text { padding-left: 3rem; }
+    .about-text .section-label { color: var(--gold); }
+    .about-text .section-title { color: #fff; }
+    .about-text p { color: rgba(255,255,255,0.78); line-height: 1.9; font-size: 0.97rem; margin-top: 1.4rem; }
+    .about-text .divider-gold { margin: 1.2rem 0 1.6rem; }
+    .stat-row { display: flex; gap: 2.5rem; margin-top: 2rem; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold); }
+    .stat-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1.5px; text-transform: uppercase; }
+
+    /* CONTACT */
+    .contact-section { background: var(--cream); padding: 5rem 0; }
+    .form-control { border: none; border-bottom: 1.5px solid #ccc; border-radius: 0; padding: 0.8rem 0; background: transparent; font-family: 'Jost', sans-serif; transition: border-color 0.25s; box-shadow: none !important; }
+    .form-control:focus { border-color: var(--gold); background: transparent; }
+    .form-label { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--smoke); font-weight: 500; }
+    .contact-info i { color: var(--gold); font-size: 1.3rem; margin-right: 0.8rem; }
+    .contact-info p { color: var(--smoke); font-size: 0.93rem; }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); color: rgba(255,255,255,0.55); padding: 2.2rem 0; font-size: 0.85rem; }
+    footer .brand { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.1rem; }
+    .social-icons a { color: rgba(255,255,255,0.4); font-size: 1.15rem; margin-left: 1rem; transition: color 0.2s; }
+    .social-icons a:hover { color: var(--gold); }
+
+    @media (max-width: 767px) {
+      .about-text { padding-left: 0; margin-top: 3rem; }
+      .about-img-wrap::after { display: none; }
+      .stat-row { gap: 1.2rem; }
+      .btn-outline-gold { margin-left: 0; margin-top: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Ember <span>&amp;</span> Oak</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2012 · Downtown NYC</p>
+    <h1>Where Fire Meets <em>Flavor</em></h1>
+    <p>Wood-fired cuisine crafted with locally sourced ingredients and the timeless art of slow cooking.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="#menu" class="btn btn-ember">Explore Menu</a>
+      <a href="#contact" class="btn btn-outline-gold">Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Curated Selections</span>
+      <h2 class="section-title">Our Signature Dishes</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Wagyu Ribeye"/>
+          <div class="card-body">
+            <p class="menu-tag">Mains</p>
+            <h5>Oak-Smoked Wagyu Ribeye</h5>
+            <p>18-hour smoked 12oz Wagyu ribeye with roasted bone marrow, charred leek purée, and red-wine jus.</p>
+            <div class="menu-price">$68</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Lobster Bisque"/>
+          <div class="card-body">
+            <p class="menu-tag">Starters</p>
+            <h5>Ember-Roasted Lobster Bisque</h5>
+            <p>Slow-roasted whole lobster blended into a velvety bisque, finished with saffron cream and brioche croutons.</p>
+            <div class="menu-price">$22</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="menu-card card h-100">
+          <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Apple Tarte Tatin"/>
+          <div class="card-body">
+            <p class="menu-tag">Desserts</p>
+            <h5>Heirloom Apple Tarte Tatin</h5>
+            <p>Caramelized heirloom apples on buttered puff pastry, served warm with vanilla bean crème fraîche.</p>
+            <div class="menu-price">$14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-5">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Restaurant Interior"/>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <div class="about-text">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">A Passion for <br/>Fire &amp; Craft</h2>
+          <div class="divider-gold"></div>
+          <p>Founded in 2012 by Chef Marco Renaldi, Ember &amp; Oak began as a humble wood-fired kitchen in the heart of the city. Today, it stands as a celebrated destination for those who believe great food is an act of love.</p>
+          <p>Every dish is crafted with ingredients sourced from within 100 miles. Our open hearth anchors the dining room — a living reminder that cooking at its core is elemental: fire, time, and intention.</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-num">12+</div><div class="stat-lbl">Years Open</div></div>
+            <div class="stat"><div class="stat-num">48</div><div class="stat-lbl">Seasonal Dishes</div></div>
+            <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Michelin Stars</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Reserve Your Table</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="row g-5">
+      <div class="col-md-5">
+        <h4 class="mb-4">Find Us</h4>
+        <div class="contact-info d-flex align-items-start mb-3">
+          <i class="bi bi-geo-alt-fill"></i>
+          <p>142 Hearth Street, Nolita<br/>New York, NY 10012</p>
+        </div>
+        <div class="contact-info d-flex align-items-start mb-3">
+          <i class="bi bi-telephone-fill"></i>
+          <p>+1 (212) 555-0188</p>
+        </div>
+        <div class="contact-info d-flex align-items-start mb-3">
+          <i class="bi bi-clock-fill"></i>
+          <p>Tue–Sun: 5:30 PM – 11:00 PM<br/>Closed Mondays</p>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" placeholder="Your full name"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" placeholder="your@email.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Special requests, party size, occasion…"></textarea>
+            </div>
+            <div class="col-12 mt-2">
+              <button type="submit" class="btn btn-ember w-100">Send Reservation Request</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div>
+      <span class="brand">Ember &amp; Oak</span>
+      <span class="ms-3">© 2024 All rights reserved.</span>
+    </div>
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
